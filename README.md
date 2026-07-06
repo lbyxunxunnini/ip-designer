@@ -1,5 +1,7 @@
 # IP Designer
 
+GitHub: lbyxunxunnini/ip-designer · License: MIT · 当前版本：**v0.1.0**
+
 IP 形象 / Logo / 品牌角色 / 单张图 / 表情包 / App 图标 / 封面设计与导出 skill。
 
 ## 它是什么
