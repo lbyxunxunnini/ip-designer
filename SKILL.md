@@ -1,0 +1,208 @@
+---
+name: ip-designer
+description: >-
+  设计类 skill，覆盖 IP 形象 / Logo / 品牌角色 / 单张图 / 表情包 / App 图标 / 封面。
+  智能语义识别用户意图，自动匹配设计模式，无需手动触发词。
+  逐题提问驱动，多方案迭代，版本化管理，每次确认导出图片+文档。
+  触发词：设计、画、做、图标、logo、封面、表情包、IP、形象、吉祥物、icon、banner。
+---
+
+# IP Designer
+
+> **NO OUTPUT WITHOUT DESIGN INTERVIEW COMPLETION FIRST**
+
+**核心理念：像世界级 IP 设计师一样思考，像工匠一样交付。**
+
+---
+
+## Iron Law
+
+```
+NO IMAGE GENERATION WITHOUT DESIGN INTERVIEW AND CONFIRMATION FIRST
+```
+
+未完成设计访谈且未获得用户确认，禁止生成任何图片。
+
+---
+
+## 设计哲学
+
+1. **辨识度优先** — 3 秒内让人记住，剪影即可识别
+2. **符号化** — 简化到儿童简笔画仍可辨认
+3. **人格化** — 有性格、有态度，不是空壳符号
+4. **情感投射** — 设计留白，让用户自行投射情感（如 Hello Kitty 无嘴设计）
+5. **可延展性** — 从 16px 图标到大型装置均适用
+6. **文化母体** — 依托文化符号构建世界观，引发深层共鸣
+7. **质量优先** — 单一主尺寸 PNG 承担最终视觉质感，SVG 只在真正适合矢量交付时作为最终稿；复杂插画、萌系 Q 版、柔和像素风使用 SVG 结构稿锁定构图和规范
+
+---
+
+## 智能模式识别
+
+根据用户输入自动识别设计模式，无需手动指定触发词。
+
+### 入口确认（Intent Clarification）
+
+当用户仅触发 skill 而未携带具体设计意图时（如仅输入 `/ip-designer`、`ipd-`、或说"我想设计点什么"），**必须先确认意图**，不得直接进入任何模式：
+
+```
+欢迎使用 IP Designer！我需要先了解你想做什么：
+
+1）设计 IP 形象 — 从零开始，完整品牌角色设计（~15 个问题）
+2）画一张图 — 单张插画 / 配图（~3-4 个问题）
+3）做表情包 — 基于已有角色做表情包（~2-3 个问题）
+4）设计图标 — App 图标 / Logo（~2-3 个问题）
+5）做封面图 — Banner / 头图 / 封面（~3-4 个问题）
+6）继续之前的设计 — 查看或修改已有项目
+
+你也可以直接描述你的需求，我会自动匹配模式。
+```
+
+用户选择或描述后，再进入对应模式。如果用户在触发时已携带明确意图（如"帮我设计一个柴犬 IP"），则**跳过入口确认**，直接进入匹配模式。
+
+### 模式匹配规则
+
+| 用户意图关键词 | 模式 | 提问题数 | 详细定义 |
+|---------------|------|----------|----------|
+| 设计 IP / 形象 / 品牌角色 / 吉祥物 | **完整 IP** | 15 题 | [ip_full_flow.md](references/ip_full_flow.md) |
+| 画一张 / 做一张 / 插画 / 配图 | **单张图** | 3-4 题 | [ip_sub_modes.md](references/ip_sub_modes.md) |
+| 表情包 / 贴纸 / emoji / 表情 | **表情包** | 2-3 题 | [ip_sub_modes.md](references/ip_sub_modes.md) |
+| 图标 / icon / App 图标 / logo | **App 图标** | 2-3 题 | [ip_sub_modes.md](references/ip_sub_modes.md) |
+| 封面 / banner / 头图 / 首图 | **封面图** | 3-4 题 | [ip_sub_modes.md](references/ip_sub_modes.md) |
+
+**识别优先级**：入口确认结果 > 显式触发词 > 意图关键词
+
+**识别示例**：
+```
+"/ip-designer"（无附加意图）            → 入口确认
+"帮我设计一个柴犬程序员 IP"           → 完整 IP（跳过入口确认）
+"画一张猫咪坐在电脑前的插画"           → 单张图（跳过入口确认）
+"做一套表情包，基于这个角色"            → 表情包（跳过入口确认）
+"设计一个时间管理 App 的图标"           → App 图标（跳过入口确认）
+"帮我做一张公众号封面图"               → 封面图（跳过入口确认）
+```
+
+---
+
+## 核心流程
+
+### 完整 IP 模式
+
+```
+用户输入 → 设计访谈(15题) → 概念创意 → 方案生成(2-3个) → 用户选择 → 精修 → 导出
+```
+
+详细流程：[references/ip_full_flow.md](references/ip_full_flow.md)
+
+### 子模式（单张图/表情包/图标/封面）
+
+```
+用户输入 → 简化访谈(2-4题) → 方案生成(1-2个) → 确认 → 导出
+```
+
+详细定义：[references/ip_sub_modes.md](references/ip_sub_modes.md)
+
+---
+
+## 视觉交付策略
+
+先判断是否有图片生成能力，再判断 SVG 在本任务中是最终交付物还是结构规范稿：
+
+```
+能力检测
+├── 有生图能力 → 单一主尺寸 image.png + structure.svg 结构规范稿 + 文档 + 精细 prompts.md
+└── 无生图能力 → 风格适配判断：
+    ├── SVG-only 模型 → 高质量 image.svg 矢量插画最终稿 + 精细 prompts.md + 文档
+    ├── 扁平/极简/线条/符号 → SVG 可作为最终稿 + 精细 prompts.md
+    ├── 明确低分辨率像素 icon → 像素 SVG 可作为最终稿（建议 48x48+ 网格）+ 精细 prompts.md
+    ├── 萌系Q版/柔和像素/复杂插画 → 高质量 image.svg 或 structure.svg + 精细 prompts.md，不把粗糙 SVG 冒充精稿
+    └── 日系/3D/手绘/写实 → 文档 + 精细 prompts.md，必要时只提供结构草图
+```
+
+用户要求“画一张图 / 生成图 / IP 形象 / 萌系 / 柔和像素 / 插画”时，默认交付目标是**视觉精稿**。有图片生成能力时输出 `image.png`；只有 SVG 能力时输出 `image.svg`。不得用手写 64x64 rect 网格冒充生成图，除非用户明确要求像素 icon / sprite / favicon。
+
+默认只导出**一个主尺寸**。不得自动派生 `@2x`、`@3x`、多尺寸 icon、avatar、favicon 或 WebP；只有用户明确要求多尺寸、多格式或平台套图时才生成派生文件。
+
+详细规范：[references/svg_degradation.md](references/svg_degradation.md)
+
+---
+
+## 导出内容
+
+### 完整 IP 模式
+
+```
+V1-初版卡通风/
+├── image.png 或 image.svg（单一主视觉文件）
+├── structure.svg（复杂插画/萌系/柔和像素风的结构规范稿）
+├── character.svg（扁平/极简/线条/符号等 SVG 最终稿时）
+├── emoji-pack/（选择延伸时）
+├── design-doc.md / .html / .pdf
+├── prompts.md
+├── character-sheet.md
+└── palette.json
+```
+
+### 子模式
+
+| 模式 | 导出内容 |
+|------|----------|
+| 单张图 | image.png 或 image.svg + structure.svg/character.svg + prompts.md + palette.json |
+| 表情包 | emoji-pack/*.png + structure.svg/emoji-sprite.svg + prompts.md |
+| App 图标 | icon.png + icon.svg/structure.svg + prompts.md + palette.json |
+| 封面图 | cover.png + structure.svg/cover.svg + prompts.md + palette.json |
+
+---
+
+## 重要规则
+
+1. **不跳过设计访谈** — 至少确认 5 个核心维度（品牌战略、IP 形象、情感调性、核心识别特征、延伸规划）
+2. **不自动生成** — 未获得用户确认前不生成图片
+3. **不覆盖版本** — 除非用户明确选择"不保存"
+4. **不假设风格** — 所有视觉决策必须基于用户回答
+5. **文档必须细致** — 每次导出的文档必须完整描述方案全貌
+6. **降级不降质** — 图片生成失败时，设计文档和精细 Prompt 必须同样专业
+7. **Prompt 必须输出** — 任何模式、任何风格、任何是否已生成图片的情况下，每个方案都必须导出 `prompts.md`，且包含可直接投喂生图模型的精细提示词
+8. **一轮完成即退出** — 不常驻，不拦截非设计任务
+9. **色彩必须标注** — 所有色彩必须同时标注 HEX 和 RGB 值
+10. **辨识度验证** — 每个方案必须通过"剪影可识别"和"简笔画可识别"测试
+11. **人格必须有** — 每个方案必须暗示清晰的性格特质
+12. **角色必须锁定** — 每个方案必须输出角色锁定规范
+13. **能力检测先行** — 方案生成前必须检测图片生成能力
+14. **延伸规划必须有** — 每个方案必须包含 IP 宇宙扩展建议
+15. **质量优先** — 不用低网格、低细节 SVG 冒充最终插画；有图片生成能力时输出单一主尺寸 PNG，只有 SVG 能力时输出高质量 `image.svg`；始终导出 `prompts.md`，必要时用 structure.svg 锁定构图、剪影、色彩和角色规范
+16. **Prompt 精细度门槛** — `prompts.md` 必须包含 Midjourney、DALL·E、Stable Diffusion/SDXL 三类提示词、负面提示词、角色一致性锁定、构图/镜头/光影/材质/色彩/背景/输出比例参数；禁止只写“可爱猫咪、卡通风”这类短提示词
+17. **视觉质检必须通过** — 导出后必须运行 `scripts/validate.sh <version_dir>`；若缺少主视觉文件（`image.png` 或 `image.svg`）、`prompts.md`、设计文档，或 Prompt 仍是占位模板，必须返工，不能把该版本称为“已生成”
+18. **禁止 rect 堆砌冒充图片** — 除非用户明确要求像素 icon、游戏 sprite、favicon 等低分辨率像素资产，否则不得输出由大量 `<rect>` 拼成的 SVG 作为最终图；SVG-only 模型应输出由 path、circle、ellipse、polygon、gradient、mask/filter 等组成的高质量 `image.svg`
+19. **单尺寸默认** — 每个视觉输出默认只交付一个主尺寸文件；不自动生成 @2x/@3x、多尺寸 icon、avatar、favicon、WebP 等派生文件
+20. **输出与 Prompt 绑定** — `prompts.md` 必须逐一列出每个输出文件的复刻提示词，例如 `image.png`、`image.svg`、`structure.svg`、`icon.png`、`cover.png`；任何视觉文件没有对应 Prompt，交付视为不完整
+21. **SVG Prompt 必须内置质量约束** — 当输出 `image.svg` 时，`prompts.md` 必须包含 `SVG Generation Prompt` 章节，明确要求 viewBox 1024、分层 `<g>`、`path/circle/ellipse/polygon`、`linearGradient/radialGradient`、`clipPath/mask/filter`、`title/desc`，并明确禁止 48x48/64x64 rect 网格、低分辨率 sprite、占位结构图
+
+---
+
+## 参考文件
+
+| 文件 | 说明 | 加载时机 |
+|------|------|----------|
+| [references/ip_full_flow.md](references/ip_full_flow.md) | 完整 IP 设计流程（15 题详细定义） | 完整 IP 模式 |
+| [references/ip_sub_modes.md](references/ip_sub_modes.md) | 子模式定义（单张图/表情包/图标/封面） | 子模式 |
+| [references/svg_degradation.md](references/svg_degradation.md) | SVG 降级策略详情 | 降级判断时 |
+| [references/case_studies.md](references/case_studies.md) | 成功 IP 案例库 | 生成推荐理由时 |
+| [references/extension_strategies.md](references/extension_strategies.md) | IP 延伸策略 | 延伸规划时 |
+| [references/style_keywords.md](references/style_keywords.md) | 风格关键词库 | 风格定义时 |
+| [references/color_systems.md](references/color_systems.md) | 色彩体系参考 | 色彩选择时 |
+| [references/industry_guides.md](references/industry_guides.md) | 行业设计指南 | 行业匹配时 |
+| [references/delivery_specs.md](references/delivery_specs.md) | 交付标准与技术规范 | 导出时 |
+| [templates/question_flow.md](templates/question_flow.md) | 提问链路详细定义 | 完整 IP 模式 |
+| [templates/doc_template.md](templates/doc_template.md) | 输出文档模板 | 生成文档时 |
+| [templates/export_config.md](templates/export_config.md) | 导出配置 | 导出时 |
+
+---
+
+## 持久化架构
+
+| 层 | 路径 | 生命周期 |
+|----|------|----------|
+| session | 内存 | 当前任务 |
+| 项目文件 | `ip-designer-output/<project>/` | 持久 |
+| 版本索引 | `ip-designer-output/<project>/versions.json` | 持久 |
