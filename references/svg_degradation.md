@@ -5,7 +5,7 @@
 SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证最终观感，再决定 SVG 的角色：
 
 - **单一主尺寸 PNG 精稿**：有图片生成能力时，承担复杂质感、柔和光影、可爱 Q 版、手绘、3D、写实、柔和像素等最终视觉。
-- **image.svg 高质量矢量精稿**：只有 SVG 能力时，作为主视觉最终稿；必须用 path、circle、ellipse、polygon、gradient、mask/filter、分层 group 等矢量语言完成，不得用密集 rect 网格冒充。
+- **image.svg 高质量矢量精稿**：只有 SVG 能力时，作为主视觉最终稿；根据目标风格选择矢量形状和效果，不得用密集 rect 网格冒充精稿。
 - **SVG 最终稿**：也适用于扁平几何、极简符号、线条风、品牌标识、明确低分辨率像素 icon 等矢量天然适配场景。
 - **structure.svg 结构稿**：用于锁定剪影、头身比、五官位置、配饰位置、关键色块和安全区；它是规范稿，不是最终插画。
 - **prompts.md**：无论是否生成图片，都必须沉淀可直接投喂生图模型的精细 Midjourney / DALL·E / Stable Diffusion 或 SDXL Prompt。
@@ -18,11 +18,11 @@ SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证�
 
 | 风格 | SVG 适配度 | SVG 输出策略 |
 |------|-----------|-------------|
-| 高质量矢量插画 | ★★★★★ | SVG-only 模型默认输出 `image.svg`，用矢量形状/渐变/分层完成 |
+| 高质量矢量插画 | ★★★★★ | SVG-only 模型默认输出 `image.svg`，按风格选用矢量形状和效果 |
 | 扁平几何 | ★★★★★ | image.svg / character.svg 可作为最终稿 |
 | 极简符号 | ★★★★★ | character.svg / icon.svg 可作为最终稿 |
 | 线条风 | ★★★★☆ | character.svg 可作为最终稿，注意统一 stroke |
-| 明确低分辨率像素 icon | ★★★★☆ | pixel.svg 可作为最终稿，建议 48x48+ 网格 |
+| 明确低分辨率像素 icon | ★★★★☆ | image.svg 可作为最终稿，网格按用途选择 |
 | 柔和像素 IP / 像素插画 | ★★☆☆☆ | 有图片能力用 PNG；SVG-only 用像素感矢量插画 `image.svg`，不要用密集 rect 网格 |
 | 萌系Q版 | ★★☆☆☆ | 有图片能力用 PNG；SVG-only 用高质量 `image.svg` + prompts.md |
 | 日系动漫 | ★☆☆☆☆ | 单一主尺寸 PNG 或文档输出，必须附 prompts.md；可选 structure.svg |
@@ -38,7 +38,7 @@ SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证�
 └── 无生图能力 → 进入风格适配判断：
     ├── SVG-only 视觉生成 → image.svg 高质量矢量精稿 + 文档 + 精细 prompts.md
     ├── 扁平几何/极简符号/线条风 → image.svg 或 character.svg 作为最终稿 + 文档 + 精细 prompts.md
-    ├── 明确低分辨率像素 icon → pixel.svg 作为最终稿（48x48+ 优先）+ PNG 预览 + 文档 + 精细 prompts.md
+    ├── 明确低分辨率像素 icon → image.svg 作为最终稿（按用途选择网格）+ 文档 + 精细 prompts.md
     ├── 萌系Q版/柔和像素/复杂插画 → structure.svg + 设计文档 + 精细 prompts.md
     └── 日系动漫/3D/手绘/写实 → 设计文档 + 精细 prompts.md；需要构图时补 structure.svg
 ```
@@ -51,12 +51,12 @@ SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证�
 
 要求：
 
-- 使用 `<path>`、`<circle>`、`<ellipse>`、`<polygon>`、`<linearGradient>`、`<radialGradient>`、`<clipPath>`、`<mask>`、`<filter>`、`<g>` 分层组织画面。
-- 允许“像素风/方块感”，但必须是设计化的块面、轮廓、阴影和层次，不得逐像素铺满 64x64 rect 网格。
+- 根据画面需要选用矢量形状、分组、渐变、遮罩或滤镜；纯色和简洁结构同样可作为最终稿。
+- 允许“像素风/方块感”；除用户明确要求低分辨率像素资产外，不得逐像素铺满 64x64 rect 网格冒充精稿。
 - 萌系角色必须有清晰五官、表情、身体比例、配饰、色彩层次和可识别剪影。
 - 文件内添加 `<title>` 和 `<desc>`，说明角色、风格、用途和核心识别特征。
 - 主视觉文件名使用 `image.svg`。`structure.svg` 只做结构规范稿，不能替代 `image.svg`。
-- 若确实要像素 sprite/icon，文件名用 `pixel.svg`，并在 `prompts.md` 中说明用户明确要求低分辨率像素资产。
+- 若确实要像素 sprite/icon，主视觉文件名仍用 `image.svg`，并在 `prompts.md` 中说明用户明确要求低分辨率像素资产。
 
 ### SVG Generation Prompt 模板
 
@@ -64,7 +64,7 @@ SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证�
 
 ```text
 Generate a high-quality standalone SVG vector illustration named image.svg.
-Canvas: viewBox="0 0 1024 1024". Output exactly one SVG file.
+Canvas: viewBox="{按用途和画面比例填写}". Output exactly one SVG file.
 
 Subject:
 - Character identity: {角色身份}
@@ -75,9 +75,8 @@ Subject:
 - Use case: {头像/IP主图/封面/表情等}
 
 SVG implementation requirements:
-- Use layered <g> groups with clear ids: background, shadow, body, head, ears, face, eyes, nose_mouth, accessories, highlights.
-- Use <path>, <circle>, <ellipse>, <polygon>, <linearGradient>, <radialGradient>, <clipPath>, <mask>, and subtle <filter> where appropriate.
-- Use gradients and grouped shapes to create soft light, shadow, highlights, volume, and readable facial details.
+- Choose shapes, groups, gradients, masks, and filters only as appropriate to the requested style and subject.
+- Use color, form and detail to support the intended composition and recognition; a simple solid-color design is acceptable.
 - Add <title> and <desc> describing the character, style, use case, and core identifiers.
 - Keep the silhouette recognizable at small size.
 - Keep all styling self-contained inside the SVG. No external images, fonts, links, scripts, watermarks, or text labels inside the artwork.
@@ -85,17 +84,14 @@ SVG implementation requirements:
 Style requirements:
 - {风格描述，例如 cute mascot, rounded vector illustration, pixel-inspired hard-edged shading but not pixel grid}
 - If pixel-inspired, express it through blocky silhouettes, hard-edged shadows, limited color steps, and crisp contours.
-- Do not use a 48x48 or 64x64 rect grid. Do not create pixel sprite art unless explicitly requested.
+- Do not use a 48x48 or 64x64 rect grid or create pixel sprite art unless explicitly requested.
 
 Quality bar:
-- Clear eyes, nose, mouth, ears, body proportion, and accessories.
-- At least 8 meaningful color levels.
-- Use main light, shadow, cast shadow, and local highlights.
-- Professional SVG structure with readable grouping and reusable gradients.
+- Render the subject and its identifying features clearly at the intended size.
+- Use an appropriate level of detail and a clean, maintainable SVG structure.
 
 Negative constraints:
-- No dense repeated <rect> grid.
-- No low-resolution pixel sprite.
+- No dense repeated <rect> grid or low-resolution pixel sprite unless explicitly requested.
 - No placeholder structure diagram.
 - No text, watermark, signature, external image, broken anatomy, duplicate character, or cropped head.
 ```
@@ -143,7 +139,7 @@ structure.svg 内容：
 ### 扁平/极简 SVG 规范
 
 - 使用基础形状（circle、rect、polygon）和 path 组合。
-- 填充色建议 3-8 种，附 HEX 值。
+- 按设计目标选择填充色，附 HEX 值；单色设计也可使用。
 - 可使用 linearGradient/radialGradient 实现简单渐变。
 - 必须通过"剪影可识别"测试。
 - 文件大小建议控制在 20KB 以内。

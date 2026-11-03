@@ -75,14 +75,9 @@ for svg_candidate in "$VERSION_DIR/image.svg" "$VERSION_DIR/character.svg"; do
     svg_name=$(basename "$svg_candidate")
     RECT_COUNT=$(grep -c "<rect" "$svg_candidate" 2>/dev/null || true)
     PATH_COUNT=$(grep -c "<path" "$svg_candidate" 2>/dev/null || true)
-    SHAPE_COUNT=$(grep -cE "<(circle|ellipse|polygon|path|linearGradient|radialGradient|filter|mask|clipPath)" "$svg_candidate" 2>/dev/null || true)
     if [ "$RECT_COUNT" -gt 200 ] && [ "$PATH_COUNT" -lt 20 ]; then
-      echo "  ✗ $svg_name 包含大量 rect（${RECT_COUNT} 个）且 path 很少（${PATH_COUNT} 个），疑似 64x64 网格像素稿冒充高质量 SVG"
-      FAIL=$((FAIL + 1))
-    fi
-    if [ "$svg_name" = "image.svg" ] && [ "$SHAPE_COUNT" -lt 12 ]; then
-      echo "  ✗ image.svg 矢量层次不足（关键形状/渐变/滤镜数量 ${SHAPE_COUNT}），不符合高质量 SVG 主图要求"
-      FAIL=$((FAIL + 1))
+      echo "  ⚠ $svg_name 疑似密集 rect 网格（按行粗略统计）；请人工确认是否为用户明确要求的像素资产，或占位稿冒充精稿"
+      WARN=$((WARN + 1))
     fi
   fi
 done
@@ -135,8 +130,6 @@ if [ -f "$VERSION_DIR/prompts.md" ]; then
   if [ -f "$VERSION_DIR/image.svg" ]; then
     check_prompt_section "SVG Generation Prompt"
     check_prompt_section "viewBox"
-    check_prompt_section "path"
-    check_prompt_section "linearGradient\\|radialGradient"
     check_prompt_section "No dense repeated <rect>\\|不要.*rect"
   fi
 

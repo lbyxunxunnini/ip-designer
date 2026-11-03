@@ -1,5 +1,8 @@
 ---
 name: ip-designer
+metadata:
+  version: "0.1.1"
+  summary: 通过设计访谈和视觉规范，帮助你创作适合品牌与使用场景的 IP 形象及视觉素材。
 description: >-
   设计类 skill，覆盖 IP 形象 / Logo / 品牌角色 / 单张图 / 表情包 / App 图标 / 封面。
   智能语义识别用户意图，自动匹配设计模式，无需手动触发词。
@@ -172,11 +175,12 @@ V1-初版卡通风/
 14. **延伸规划必须有** — 每个方案必须包含 IP 宇宙扩展建议
 15. **质量优先** — 不用低网格、低细节 SVG 冒充最终插画；有图片生成能力时输出单一主尺寸 PNG，只有 SVG 能力时输出高质量 `image.svg`；始终导出 `prompts.md`，必要时用 structure.svg 锁定构图、剪影、色彩和角色规范
 16. **Prompt 精细度门槛** — `prompts.md` 必须包含 Midjourney、DALL·E、Stable Diffusion/SDXL 三类提示词、负面提示词、角色一致性锁定、构图/镜头/光影/材质/色彩/背景/输出比例参数；禁止只写“可爱猫咪、卡通风”这类短提示词
-17. **视觉质检必须通过** — 导出后必须运行 `scripts/validate.sh <version_dir>`；若缺少主视觉文件（`image.png` 或 `image.svg`）、`prompts.md`、设计文档，或 Prompt 仍是占位模板，必须返工，不能把该版本称为“已生成”
-18. **禁止 rect 堆砌冒充图片** — 除非用户明确要求像素 icon、游戏 sprite、favicon 等低分辨率像素资产，否则不得输出由大量 `<rect>` 拼成的 SVG 作为最终图；SVG-only 模型应输出由 path、circle、ellipse、polygon、gradient、mask/filter 等组成的高质量 `image.svg`
+17. **视觉质检必须通过** — 导出后运行 `scripts/validate.sh <version_dir>` 并人工检查成品；脚本只检查文件和提示词的部分形式要求，不能证明视觉质量。缺少主视觉文件（`image.png` 或 `image.svg`）、`prompts.md`、设计文档，或 Prompt 仍是占位模板时必须返工。
+18. **禁止用占位稿冒充精稿** — 除用户明确要求低分辨率像素资产外，不得用密集 rect 网格冒充插画精稿。SVG 的形状、渐变和滤镜按风格与用途选择，不以元素数量或特效多少判断质量。
 19. **单尺寸默认** — 每个视觉输出默认只交付一个主尺寸文件；不自动生成 @2x/@3x、多尺寸 icon、avatar、favicon、WebP 等派生文件
 20. **输出与 Prompt 绑定** — `prompts.md` 必须逐一列出每个输出文件的复刻提示词，例如 `image.png`、`image.svg`、`structure.svg`、`icon.png`、`cover.png`；任何视觉文件没有对应 Prompt，交付视为不完整
-21. **SVG Prompt 必须内置质量约束** — 当输出 `image.svg` 时，`prompts.md` 必须包含 `SVG Generation Prompt` 章节，明确要求 viewBox 1024、分层 `<g>`、`path/circle/ellipse/polygon`、`linearGradient/radialGradient`、`clipPath/mask/filter`、`title/desc`，并明确禁止 48x48/64x64 rect 网格、低分辨率 sprite、占位结构图
+21. **SVG Prompt 必须内置质量约束** — 输出 `image.svg` 时，`prompts.md` 必须包含 `SVG Generation Prompt`，说明画布、主体、风格、用途和完成度要求；按需选用矢量元素及效果，添加 `title/desc`。除用户明确要求低分辨率像素资产外，不得用密集 rect 网格或占位结构图冒充精稿。
+22. **按用途审查视觉** — 有现成品牌时检查与已有色彩、视觉语言和使用场景的一致性；检查装饰与细节是否服务识别和表达。图标及界面资产检查目标尺寸的清晰度和实际背景上的可见性，按产品需求考虑明暗主题。
 
 ---
 

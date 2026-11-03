@@ -101,14 +101,13 @@ ip-designer-output/{project_name}/
 
 ### SVG Generation Prompt (for image.svg)
 Generate a high-quality standalone SVG vector illustration named image.svg.
-Canvas: viewBox="0 0 1024 1024". Output exactly one SVG file.
-Use layered <g> groups with clear ids: background, shadow, body, head, ears, face, eyes, nose_mouth, accessories, highlights.
-Use <path>, <circle>, <ellipse>, <polygon>, <linearGradient>, <radialGradient>, <clipPath>, <mask>, and subtle <filter> where appropriate.
-Use gradients and grouped shapes to create soft light, shadow, highlights, volume, and readable facial details.
+Canvas: viewBox="{按用途和画面比例填写}". Output exactly one SVG file.
+Choose shapes, groups, gradients, masks, and filters as appropriate to the subject and requested style; simple solid-color artwork is acceptable.
+Use composition and detail to make the subject recognizable at its intended size.
 Add <title> and <desc>. Keep all styling self-contained. No external images, fonts, links, scripts, watermarks, or text labels inside the artwork.
 If pixel-inspired, express it through blocky silhouettes, hard-edged shadows, limited color steps, and crisp contours.
-Do not use a 48x48 or 64x64 rect grid. Do not create pixel sprite art unless explicitly requested.
-No dense repeated <rect> grid, no low-resolution pixel sprite, no placeholder structure diagram.
+Do not use a 48x48 or 64x64 rect grid or create pixel sprite art unless explicitly requested.
+No dense repeated <rect> grid or low-resolution pixel sprite unless explicitly requested; no placeholder structure diagram as final artwork.
 
 ### Midjourney
 /imagine prompt: [完整英文描述], [风格关键词], [色彩关键词], [构图关键词], [光影材质], [质量关键词] --ar 1:1 --v 6 --stylize 150 --no text, watermark, extra limbs, deformed eyes
