@@ -1,13 +1,22 @@
 ---
 name: ip-designer
-metadata:
-  version: "0.1.2"
-  summary: 帮你把角色、图标、插画等想法做成设计稿，保存每版和复刻提示词，下次可以继续改。
+display_name: IP 形象设计助手
+display_name_en: IP Designer
+version: "0.1.2"
+author: lbyxunxunnini
 description: >-
-  设计类 skill，覆盖 IP 形象 / Logo / 品牌角色 / 单张图 / 表情包 / App 图标 / 封面。
-  智能语义识别用户意图，自动匹配设计模式，无需手动触发词。
-  逐题提问驱动，多方案迭代，版本化管理，每次确认导出图片+文档。
-  触发词：设计、画、做、图标、logo、封面、表情包、IP、形象、吉祥物、icon、banner。
+  在用户选择 IP Designer，或明确要求设计 IP 形象、品牌角色、Logo、插画、表情包、App 图标或封面时使用。
+  逐题补齐关键信息，确认方向后制作并交付设计稿或精稿待生成的设计方案。
+description_zh: 帮你把角色、图标、插画等想法做成设计方案，按版本保存视觉素材和复刻提示词。
+description_en: Turn mascot, icon, illustration, sticker, and cover ideas into design concepts with reusable prompts and versioned deliverables.
+examples_zh:
+  - "帮我设计一个做读书笔记的产品吉祥物，先和我确认方向"
+  - "做一个时间管理 App 的扁平矢量图标"
+  - "继续之前的封面设计，打开 V1，并把下一版另存"
+examples_en:
+  - "Help me design a mascot for a reading-notes app and confirm the direction with me first."
+  - "Design a flat vector icon for a time-management app."
+  - "Resume the cover design from V1 and save the revision as a new version."
 ---
 
 # IP Designer
@@ -15,6 +24,8 @@ description: >-
 > **NO OUTPUT WITHOUT DESIGN INTERVIEW COMPLETION FIRST**
 
 **核心理念：像世界级 IP 设计师一样思考，像工匠一样交付。**
+
+在 WorkBuddy 中使用时，先读取 @references/workbuddy-host.md，核对当前会话的工具和业务项目目录。以下设计及交付流程均遵守该宿主规则。
 
 ---
 
@@ -24,7 +35,7 @@ description: >-
 NO IMAGE GENERATION WITHOUT DESIGN INTERVIEW AND CONFIRMATION FIRST
 ```
 
-未完成设计访谈且未获得用户确认，禁止生成任何图片。
+设计访谈完成且用户确认方向后，才可生成图片。
 
 ---
 
@@ -156,9 +167,9 @@ V1-初版卡通风/
 
 ### 校验与保存
 
-按本轮模式调用 Skill 目录下的 `scripts/validate.sh <version_dir> --mode <ip|single|emoji|icon|cover>`，并按用途打开检查实际成图。生图受阻的方案加 `--draft`，只有用户明确要求附加尺寸或格式时才加 `--allow-derived`。单独表情包按会话中确认的张数传入 `--emoji-count 8|12|16`。
+按[宿主规则](references/workbuddy-host.md#校验与保存)从技能实际安装目录定位 `scripts/validate.sh`，并按用途打开检查实际成图。校验时传入实际版本目录和对应模式 `--mode <ip|single|emoji|icon|cover>`。生图受阻的方案加 `--draft`，只有用户明确要求附加尺寸或格式时才加 `--allow-derived`。单独表情包按会话中确认的张数传入 `--emoji-count 8|12|16`。
 
-用户确认保存后，使用同样的选项调用 `scripts/export.sh <project_dir> <version>` 登记版本。可用 `--changes "改动摘要"` 记录精修内容。需要 HTML 时加 `--html`，并准备 `design-doc.md`。脚本校验通过后才登记，草案的登记状态为 `draft`，精稿为 `final`。交付时说明实际保存路径和状态。
+用户确认保存后，从技能实际安装目录使用同样的选项调用 `scripts/export.sh <project_dir> <version>` 登记版本。可用 `--changes "改动摘要"` 记录精修内容。需要 HTML 时加 `--html`，并准备 `design-doc.md`。脚本校验通过后才登记，草案的登记状态为 `draft`，精稿为 `final`。工具不可用时走[宿主降级规则](references/workbuddy-host.md#校验与保存)，按实际结果说明路径和状态。
 
 `prompts.md` 的「输出文件」或「Output File Prompt Map」小节使用逐文件映射表，例如 `| emoji-pack/happy.png | 开心 | 复刻提示词正文 |`。结构稿和附加格式的视觉文件也需要对应的提示词。
 
