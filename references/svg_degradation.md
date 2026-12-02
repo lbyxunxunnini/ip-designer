@@ -5,23 +5,23 @@
 SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证最终观感，再决定 SVG 的角色：
 
 - **单一主尺寸 PNG 精稿**：有图片生成能力时，承担复杂质感、柔和光影、可爱 Q 版、手绘、3D、写实、柔和像素等最终视觉。
-- **image.svg 高质量矢量精稿**：只有 SVG 能力时，作为主视觉最终稿；根据目标风格选择矢量形状和效果，不得用密集 rect 网格冒充精稿。
+- **SVG 高质量矢量精稿**：矢量能达到用户确认的效果时可以交付，完整 IP 和单图使用 `image.svg`，其余模式按各自文件名交付。
 - **SVG 最终稿**：也适用于扁平几何、极简符号、线条风、品牌标识、明确低分辨率像素 icon 等矢量天然适配场景。
 - **structure.svg 结构稿**：用于锁定剪影、头身比、五官位置、配饰位置、关键色块和安全区；它是规范稿，不是最终插画。
 - **prompts.md**：无论是否生成图片，都必须沉淀可直接投喂生图模型的精细 Midjourney / DALL·E / Stable Diffusion 或 SDXL Prompt。
 
 禁止把 16x16、20x20、24x24、64x64 这类 rect 网格 SVG 当作萌系 IP 或复杂插画的最终交付物。
 
-失败案例约束：如果用户要的是“生成图、单张图、IP 主图、萌系角色、柔和像素插画”，最终目录只有 `character.svg` / `structure.svg` 且没有 `image.png` 或 `image.svg`，该结果必须判定为失败。SVG-only 模型必须交付 `image.svg`，而不是把结构稿当最终图。
+完整 IP 或单图精稿必须包含 `image.png` 或 `image.svg`。如果生图不可用或失败，且矢量无法达到已确认的效果，则按 `--draft` 交付 `design-doc.md`、精细 `prompts.md` 和必要的 `structure.svg`，告知用户精稿待生成。
 
 ## 风格适配矩阵
 
 | 风格 | SVG 适配度 | SVG 输出策略 |
 |------|-----------|-------------|
 | 高质量矢量插画 | ★★★★★ | SVG-only 模型默认输出 `image.svg`，按风格选用矢量形状和效果 |
-| 扁平几何 | ★★★★★ | image.svg / character.svg 可作为最终稿 |
-| 极简符号 | ★★★★★ | character.svg / icon.svg 可作为最终稿 |
-| 线条风 | ★★★★☆ | character.svg 可作为最终稿，注意统一 stroke |
+| 扁平几何 | ★★★★★ | 按模式命名 SVG 精稿 |
+| 极简符号 | ★★★★★ | 按模式命名 SVG 精稿，例如图标使用 `icon.svg` |
+| 线条风 | ★★★★☆ | 按模式命名 SVG 精稿，注意统一 stroke |
 | 明确低分辨率像素 icon | ★★★★☆ | image.svg 可作为最终稿，网格按用途选择 |
 | 柔和像素 IP / 像素插画 | ★★☆☆☆ | 有图片能力用 PNG；SVG-only 用像素感矢量插画 `image.svg`，不要用密集 rect 网格 |
 | 萌系Q版 | ★★☆☆☆ | 有图片能力用 PNG；SVG-only 用高质量 `image.svg` + prompts.md |
@@ -34,20 +34,17 @@ SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证�
 
 ```
 能力检测
-├── 有生图能力 → 单一主尺寸 PNG 精稿 + structure.svg + 设计文档 + 精细 prompts.md + IP 宇宙扩展建议
-└── 无生图能力 → 进入风格适配判断：
-    ├── SVG-only 视觉生成 → image.svg 高质量矢量精稿 + 文档 + 精细 prompts.md
-    ├── 扁平几何/极简符号/线条风 → image.svg 或 character.svg 作为最终稿 + 文档 + 精细 prompts.md
-    ├── 明确低分辨率像素 icon → image.svg 作为最终稿（按用途选择网格）+ 文档 + 精细 prompts.md
-    ├── 萌系Q版/柔和像素/复杂插画 → structure.svg + 设计文档 + 精细 prompts.md
-    └── 日系动漫/3D/手绘/写实 → 设计文档 + 精细 prompts.md；需要构图时补 structure.svg
+├── 可完成确认的精稿 → 按模式交付
+└── 生图不可用或失败
+    ├── SVG 满足用途、格式和视觉要求 → 按模式交付矢量精稿
+    └── SVG 无法满足要求 → design-doc.md + 精细 prompts.md，按需附 structure.svg，以 --draft 校验
 ```
 
 ## SVG 输出规范
 
 ### image.svg 高质量矢量精稿规范
 
-当模型只能生成 SVG 时，输出 `image.svg` 作为主视觉最终稿。
+当任务是完整 IP 或单图且矢量能满足已确认的要求时，可输出 `image.svg` 作为精稿。
 
 要求：
 
@@ -55,8 +52,8 @@ SVG 不是所有视觉风格的低成本替代品。IP Designer 必须先保证�
 - 允许“像素风/方块感”；除用户明确要求低分辨率像素资产外，不得逐像素铺满 64x64 rect 网格冒充精稿。
 - 萌系角色必须有清晰五官、表情、身体比例、配饰、色彩层次和可识别剪影。
 - 文件内添加 `<title>` 和 `<desc>`，说明角色、风格、用途和核心识别特征。
-- 主视觉文件名使用 `image.svg`。`structure.svg` 只做结构规范稿，不能替代 `image.svg`。
-- 若确实要像素 sprite/icon，主视觉文件名仍用 `image.svg`，并在 `prompts.md` 中说明用户明确要求低分辨率像素资产。
+- 完整 IP 和单图使用 `image.svg`，其他精稿按模式命名。`structure.svg` 用于结构规范。
+- 若确实要像素 sprite/icon，按模式命名，并在 `prompts.md` 中说明用户明确要求低分辨率像素资产。
 
 ### SVG Generation Prompt 模板
 
@@ -153,11 +150,11 @@ structure.svg 内容：
 
 ### 萌系Q版 / 柔和像素风处理
 
-当风格为萌系Q版、柔和像素 IP、带渐变光影的可爱插画时，SVG 输出为**结构规范稿**而非最终交付物：
+当目标质感需要生图时，用 SVG 标注构图和结构。若已确认接受相应的矢量插画观感，也可按完整 IP 或单图的精稿规范交付 `image.svg`。
 
 ```
 输出内容：
-├── image.png（有生图能力时，单一主尺寸）或 image.svg（SVG-only 模型）
+├── image.png 或 image.svg（仅在达到精稿要求时交付）
 ├── structure.svg（构图、配色、识别特征）
 ├── prompts.md（任何情况下都必须导出，作为复刻/迭代/跨模型生成入口）
 ├── palette.json
@@ -188,4 +185,4 @@ structure.svg 内容：
 - SVG 不擅长还原柔和笔触、复杂材质、自然渐变、毛发质感、3D 光照和生成式插画细节。
 - 对这类任务，强行输出 SVG 会降低 IP 观感和商业可用性。
 - 若用户追求“像 ChatGPT / Midjourney 出图那样精致”，默认走单一主尺寸 PNG 精稿路线，SVG 只做结构、图标裁切、剪影、色彩和角色锁定。
-- 大量 `<rect>` 组成的像素 SVG 不是通用图片生成方案；它只适合明确的低分辨率资产，不适合萌系角色主图。SVG-only 情况下应改用高质量矢量插画 `image.svg`。
+- 大量 `<rect>` 组成的像素 SVG 适用于明确的低分辨率资产。SVG-only 时，判断矢量精稿能否达到用户确认的效果，再决定按精稿或方案交付。

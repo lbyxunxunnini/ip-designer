@@ -27,6 +27,8 @@ ip-designer-output/{project_name}/
 
 **说明**：默认只导出一个主尺寸文件。不要自动生成 @2x/@3x、多尺寸 icon、avatar、favicon、WebP 等派生文件；仅在用户明确要求时生成。
 
+精稿按 [SKILL.md 的交付清单](../SKILL.md#导出内容)选择文件。完整 IP 与单图使用 `image.png` 或 `image.svg`，图标使用 `icon.png` 或 `icon.svg`，封面使用 `cover.png` 或 `cover.svg`，表情文件放在 `emoji-pack/`。当前能力无法制作符合要求的精稿时，按 `--draft` 校验和保存设计文档、提示词及可选的结构规范稿。
+
 ## 图片导出规格
 
 | 文件名 | 尺寸 | 格式 | 说明 |
@@ -38,7 +40,7 @@ ip-designer-output/{project_name}/
 
 ### SVG 交付规则
 
-- `character.svg` / `icon.svg` / `cover.svg` 只在 SVG 能达到最终观感时交付。
+- `image.svg`、`icon.svg` 和 `cover.svg` 达到对应模式的精稿要求时可作为主视觉文件。`character.svg` 可按需附作独立角色素材。
 - `structure.svg` 不是最终插画，必须在文件内或文档中标注“结构规范稿 / Not final artwork”。
 - 像素 SVG 最终稿默认使用 48x48 或 64x64 网格；16x16 / 24x24 只用于 favicon 或极小 sprite。
 - 萌系 Q 版、柔和像素 IP、复杂插画、3D、手绘、写实风格必须以单一主尺寸 PNG 精稿或文档方案作为交付入口，并始终导出精细 `prompts.md` 作为生图入口。
@@ -163,8 +165,10 @@ No dense repeated <rect> grid or low-resolution pixel sprite unless explicitly r
 
 ### HTML (design-doc.html)
 
+- 需要 HTML 时，先准备 `design-doc.md`，使用 `bash scripts/export.sh <project_dir> <version> --mode <mode> --html`。HTML 转换使用运行脚本的 Python 环境中的 `markdown-it-py`。
+- 再次导出时按当前 Markdown 刷新脚本生成的 HTML；保留已有的手写 HTML。旧版占位 HTML 可用同一命令重新生成。
 - 内联样式，无外部依赖
-- 色值用色块可视化展示
+- 保留 Markdown 正文、表格和相对图片路径
 - 响应式布局，移动端友好
 - 打印友好
 
@@ -224,6 +228,8 @@ No dense repeated <rect> grid or low-resolution pixel sprite unless explicitly r
 
 ## versions.json 格式
 
+`current_version` 对应已登记条目的 `version`，`path` 是实际版本目录。每个条目有对应的 `mode` 和 `status`，后者为精稿 `final` 或精稿待生成 `draft`。再次导出同一版本复用其条目。
+
 ```json
 {
   "project": "{PROJECT_NAME}",
@@ -232,6 +238,8 @@ No dense repeated <rect> grid or low-resolution pixel sprite unless explicitly r
   "versions": [
     {
       "version": "V1",
+      "mode": "ip",
+      "status": "final",
       "description": "初版卡通风",
       "created_at": "2026-05-22T10:00:00",
       "changes": "初始生成",
@@ -239,6 +247,8 @@ No dense repeated <rect> grid or low-resolution pixel sprite unless explicitly r
     },
     {
       "version": "V2",
+      "mode": "ip",
+      "status": "final",
       "description": "调整比例",
       "created_at": "2026-05-22T11:00:00",
       "changes": "头部比例增大，更符合 Q 版风格",
@@ -246,6 +256,8 @@ No dense repeated <rect> grid or low-resolution pixel sprite unless explicitly r
     },
     {
       "version": "V3",
+      "mode": "ip",
+      "status": "final",
       "description": "红帽守护者",
       "created_at": "2026-05-22T12:00:00",
       "changes": "帽子颜色从蓝色改为红色",

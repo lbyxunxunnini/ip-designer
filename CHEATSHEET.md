@@ -64,13 +64,14 @@
 
 | 文件 | 说明 |
 |------|------|
-| `image.png` / `image.svg` | 单一主视觉；SVG-only 模型使用 `image.svg` |
-| `character.svg` | SVG 可作为最终稿时生成 |
+| `image.png` / `image.svg` | 完整 IP 和单图的主视觉 |
+| `icon.png` / `icon.svg`、`cover.png` / `cover.svg` | 图标、封面的主视觉 |
+| `character.svg` | 按需附带的独立角色素材 |
 | `structure.svg` | 复杂插画/萌系/柔和像素风的结构规范稿 |
 | `emoji-pack/` | 表情包系列（8-16 个，选择延伸时生成） |
 | `design-doc.md` | 设计文档 Markdown |
-| `design-doc.html` | 设计文档 HTML |
-| `design-doc.pdf` | 设计文档 PDF |
+| `design-doc.html` | 按需导出的设计文档 HTML |
+| `design-doc.pdf` | 转换工具可用时生成的设计文档 PDF |
 | `prompts.md` | 必需，分平台精细生图 Prompt，并逐一映射每个输出文件 |
 | `character-sheet.md` | 角色锁定规范（固定参数表） |
 | `palette.json` | 配色文件 |
@@ -78,12 +79,10 @@
 ## 生成降级策略
 
 ```
-有生图能力 → 单一主尺寸 PNG 精稿 + structure.svg + 设计文档 + 精细 prompts.md + IP 宇宙扩展建议
-无生图能力 → 风格适配判断：
-  ├── 扁平/极简/线条/符号 → SVG 可作为最终稿 + 精细 prompts.md
-  ├── 明确低分辨率像素 icon → 48x48+ 像素 SVG 可作为最终稿 + 精细 prompts.md
-  ├── 萌系Q版/柔和像素/复杂插画 → structure.svg + 精细 prompts.md
-  └── 日系/3D/手绘/写实 → 文档 + 精细 prompts.md；必要时补 structure.svg
+能达到用户确认的视觉要求 → 按模式交付精稿与提示词
+生图不可用或失败 → 看矢量能否满足要求
+  ├── 可以 → 按模式交付矢量精稿与提示词
+  └── 无法满足 → 交付设计文档和提示词，按需附结构稿，注明精稿待生成
 ```
 
 ### SVG 风格适配

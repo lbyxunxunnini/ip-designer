@@ -1,5 +1,7 @@
 # 子模式详细定义
 
+访谈只补问需求中还缺少的关键决策，生成前由用户确认方向。下列为各模式的视觉文件清单。当前能力无法交付精稿时，任何模式都可提供 `design-doc.md` 与精细 `prompts.md`，按需附结构稿，并使用该模式的 `--draft` 校验。
+
 ## 单张图模式（single）
 
 **触发意图**：画一张 / 做一张 / 插画 / 配图 / illustration / 设计一张图
@@ -16,8 +18,8 @@
 **SVG 降级策略**：
 | 风格 | SVG 适配度 | 策略 |
 |------|-----------|------|
-| 扁平 | ★★★★★ | character.svg 可作为最终稿，另导出 PNG 预览 |
-| 像素 icon | ★★★★☆ | pixel.svg 可作为最终稿，默认 48x48+ 网格 |
+| 扁平 | ★★★★★ | image.svg 可作为最终稿 |
+| 像素 icon | ★★★★☆ | image.svg 可作为最终稿，网格按用途确定 |
 | 柔和像素 / 萌系Q版 | ★★☆☆☆ | 单一主尺寸 PNG 精稿 + structure.svg + prompts.md |
 | 手绘 | ★☆☆☆☆ | 单一主尺寸 PNG 或文档输出，必须附 prompts.md；可选 structure.svg |
 | 3D | ★☆☆☆☆ | 单一主尺寸 PNG 或文档输出，必须附 prompts.md；可选 structure.svg |
@@ -34,8 +36,8 @@ single-{描述}/
 ```
 
 **质量门槛**：
-- 单张图模式必须交付 `image.png` 或 `image.svg`；只有 `character.svg` / `structure.svg` 的结果判定为失败。
-- 只有用户明确说“像素 icon / sprite / favicon / 低分辨率像素资产”时，`pixel.svg` 才能作为最终图。
+- 单张图精稿必须交付 `image.png` 或 `image.svg`。附带结构稿时，在提示词中注明其用途。
+- 用户明确要求像素 icon、sprite、favicon 或低分辨率像素资产时，可以用像素网格绘制 `image.svg` 精稿。
 - “像素风插画 / 像素猫 / 像素 IP”默认不是 icon；有图片能力走单一主尺寸 PNG，SVG-only 模型走高质量矢量插画 `image.svg`。
 
 ---
@@ -67,9 +69,10 @@ single-{描述}/
 - 其他风格 → prompts.md 必须导出，作为精稿生成入口
 
 **导出内容**：
+按确认的表情数和 PNG、GIF 或 SVG 格式交付。使用 `--mode emoji --emoji-count <8|12|16>`，每个输出文件在提示词映射中写明对应提示词。以下以 8 张为例。
 ```
 emoji-pack/
-├── happy.png / happy.svg
+├── happy.png / happy.gif / happy.svg
 ├── sad.png / sad.svg
 ├── angry.png / angry.svg
 ├── surprised.png / surprised.svg
@@ -102,7 +105,7 @@ emoji-pack/
 | 扁平 | ★★★★★ | 直接 SVG 交付 |
 | 符号 | ★★★★★ | 直接 SVG 交付 |
 | 像素 icon | ★★★★☆ | 48x48+ 像素 SVG 可直接交付 |
-| IP 角色图标 / 萌系 | ★★☆☆☆ | PNG 精稿 + icon.svg 简化标识版 + structure.svg |
+| IP 角色图标 / 萌系 | ★★☆☆☆ | PNG 精稿，按需提供 structure.svg；用户要求简化矢量版时加 icon.svg |
 | 渐变 | ★★★☆☆ | SVG 可做基础渐变图标；复杂质感用单一主尺寸 PNG 精稿 + prompts.md |
 | 拟物 | ★☆☆☆☆ | prompts.md 必须导出，作为精稿生成入口 |
 
@@ -110,7 +113,7 @@ emoji-pack/
 ```
 icon-{App名}/
 ├── icon.png           # 单一主尺寸图标
-├── icon.svg           # SVG 矢量源文件（适合矢量最终稿时）
+├── icon.svg           # 矢量精稿，或用户要求的附加格式
 ├── structure.svg      # 角色型/复杂图标的结构规范稿
 ├── prompts.md
 └── palette.json
